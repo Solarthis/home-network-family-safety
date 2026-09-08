@@ -27,10 +27,11 @@ No admin password required. Effective immediately.
 
 **To reverse only one service**, run the single command for that service name.
 
-## 2. Configuration profile (only if you install it)
+## 2. Configuration profile — installed 2026-09-07
 
-**What it changes:** locked DoH resolver, macOS adult-website filter, Chrome policies
-including disabled incognito.
+**What it changes:** locked DoH resolver, macOS adult-website filter, and Chrome
+policies (SafeSearch forced, Chrome's own DoH disabled, public DoH endpoints
+blocklisted). It does **not** restrict YouTube and does **not** disable incognito.
 
 **To reverse:**
 
@@ -43,9 +44,10 @@ Or from a terminal:
 sudo profiles remove -identifier gy.matsolutions.familysafety
 ```
 
-Removing it restores Chrome's defaults, re-enables incognito, turns off the Safari
-adult filter and releases the DNS lock. The plain-DNS setting from item 1 remains
-until you also do item 1.
+Removing it restores Chrome's defaults, turns off the Safari adult filter, releases
+the DNS lock and re-enables Chrome's own Secure DNS — which lets Chrome resolve around
+the CleanBrowsing filter entirely. The plain-DNS setting from item 1 remains until you
+also do item 1.
 
 ## 3. iCloud Private Relay (if you turn it off)
 
@@ -84,8 +86,8 @@ this Mac exactly to how it was found.
 
 ## If something breaks and you need to diagnose first
 
-A site that stops working is almost always the Family filter's proxy/VPN or
-mixed-content category, not a fault. Check before rolling anything back:
+A site that stops working is almost always the Adult filter's category matching, not
+a fault. Check before rolling anything back:
 
 ```bash
 dig +short SITE @185.228.168.10     # empty answer = deliberately blocked

@@ -2,6 +2,20 @@
 
 Date: 2026-07-26. All tests run from this Mac (192.168.40.80).
 
+> ### ⚠ SUPERSEDED — read `README.md` first
+>
+> Written 2026-07-26 against the **CleanBrowsing Family tier**, which was replaced the
+> same day by the **Adult filter**. Statements below about Reddit, VPN/Tor sites or
+> YouTube being blocked describe the old configuration, not the current one.
+>
+> Verified live 2026-09-07: `reddit.com`, `nordvpn.com` and `torproject.org` all
+> resolve normally and YouTube is **unrestricted**. Google and Bing SafeSearch are
+> still forced and adult content is still blocked.
+>
+> **Do not rebuild the profile from this document.** The authoritative definition is
+> `profiles/FamilySafety-Mac.mobileconfig`, which contains **no** `ForceYouTubeRestrict`
+> and **no** `IncognitoModeAvailability`.
+
 No real explicit content was opened, requested or downloaded at any point. Adult
 category verification was done by proving the **Family filter tier** is active using
 non-explicit signals — forced SafeSearch rewrites and the proxy/VPN/mixed-content
@@ -17,7 +31,7 @@ scutil --dns | grep nameserver
 
 **PASS** — the intended family-filtering resolver is active on this Mac.
 
-## 2. Filter tier is live (category proof)
+## 2. Filter tier is live (category proof) — SUPERSEDED
 
 Queried against `185.228.168.10`:
 
@@ -29,9 +43,13 @@ Queried against `185.228.168.10`:
 | `reddit.com` | Mixed content | no answer | **PASS** blocked |
 | `tumblr.com` | Mixed content | `192.0.77.40` | allowed — Tumblr banned adult content in 2018, not categorised |
 
-These four categories ship only in the Family tier. Their being blocked establishes
-the Family tier — which includes pornography, nudity and explicit content — is the
-active profile.
+These four categories ship only in the Family tier. Their being blocked established
+that the Family tier was active **at the time of this test**.
+
+**No longer true.** The tier was changed to Adult the same day. Re-measured 2026-09-07:
+`reddit.com` -> `151.101.1.140`, `nordvpn.com` -> `104.19.159.190`,
+`torproject.org` -> `204.8.99.146`. All resolve, as intended. Adult-category blocking
+is unaffected and was re-confirmed.
 
 ## 3. Search engine SafeSearch enforcement
 
@@ -64,9 +82,10 @@ honouring its own documented behaviour, corrected by a different mechanism, and
 re-tested to a pass.
 
 - Google SafeSearch cannot be turned off in the browser: the DNS answer forces it.
-- YouTube gets **Moderate** Restricted Mode from DNS. The Chrome payload in the
-  pending profile raises Chrome to **Strict** (`ForceYouTubeRestrict=2`). Safari will
-  remain at Moderate. Recorded as a limitation.
+- ~~YouTube gets **Moderate** Restricted Mode from DNS, and the Chrome payload raises
+  Chrome to **Strict**.~~ **Superseded.** The Adult filter does not touch YouTube.
+  Re-measured 2026-09-07: `www.youtube.com` -> `142.251.152.4` (normal Google), not
+  `216.239.38.119`. YouTube is unrestricted in every browser, by design.
 - **Bing SafeSearch is not enforced**, contrary to CleanBrowsing's own documentation.
   Verified twice. Recorded as a limitation with a workaround in `LIMITATIONS.md`.
 
@@ -136,7 +155,7 @@ github.com     -> 4.228.31.150     (normal traffic fine)
 |---|---|
 | DHCP renewal | **PASS — observed.** Router-supplied DNS was offered and overridden. |
 | Wi-Fi disconnect/reconnect | **PASS — observed.** Full re-association, filter intact. |
-| Mac reboot | **NOT YET OBSERVED** — needs an actual restart. Stored in the same persistent plist as the two above, so it is expected to pass, but it has not been watched. |
+| Mac reboot | **PASS — observed 2026-09-05.** Rebooted 20:47; filtered DNS and the profile were both intact afterwards. |
 | Router reboot | **NOT APPLICABLE** — no router config exists to persist |
 
 `ipconfig set en0 DHCP` was attempted first and returned permission denied without

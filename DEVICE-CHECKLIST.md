@@ -12,7 +12,7 @@ the CleanBrowsing Adult Filter and stop the device choosing its own resolver.
 
 ```
 IPv4  185.228.168.10 , 185.228.169.11
-IPv6  2a0d:2a00:1::   , 2a0d:2a00:2::
+IPv6  2a0d:2a00:1::1  , 2a0d:2a00:2::1
 DoH   https://doh.cleanbrowsing.org/doh/adult-filter/
 DoT   adult-filter-dns.cleanbrowsing.org
 ```
@@ -23,10 +23,13 @@ DoT   adult-filter-dns.cleanbrowsing.org
 
 - **This Mac** — filtered DNS on all four network services, persistent. Done.
 
-## Needs one approval from you, on this Mac
+## Done on this Mac
 
-- Install `profiles/FamilySafety-Mac.mobileconfig` (locked encrypted DNS, Safari adult
-  filter, Chrome policies). Instructions in `README.md` and in the chat summary.
+- `profiles/FamilySafety-Mac.mobileconfig` — **installed 2026-09-07** (locked encrypted
+  DNS, Safari adult filter, Chrome policies). Verified active.
+
+## Still needs you, on this Mac
+
 - Turn off iCloud Private Relay.
 
 ## Needs physical access to the device
@@ -82,7 +85,9 @@ DoT   adult-filter-dns.cleanbrowsing.org
 3. Settings → Network → adapter → DNS → **Manual**, IPv4 and IPv6 addresses above,
    and set DNS-over-HTTPS to **Off** or to the CleanBrowsing template.
 4. Edge and Chrome: Group Policy or registry — `DnsOverHttpsMode = off`,
-   `ForceGoogleSafeSearch = 1`, `ForceYouTubeRestrict = 2`.
+   `ForceGoogleSafeSearch = 1`. Do **not** set `ForceYouTubeRestrict`; it is
+   deliberately unset on this household's Macs, so setting it on Windows would make
+   the devices behave inconsistently.
 5. Block VPN client installation by keeping the user non-admin.
 
 ### macOS (other Macs in the house)

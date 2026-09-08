@@ -2,6 +2,20 @@
 
 Written to be useful, not reassuring. Read this part.
 
+> ### ⚠ SUPERSEDED — read `README.md` first
+>
+> Written 2026-07-26 against the **CleanBrowsing Family tier**, which was replaced the
+> same day by the **Adult filter**. Statements below about Reddit, VPN/Tor sites or
+> YouTube being blocked describe the old configuration, not the current one.
+>
+> Verified live 2026-09-07: `reddit.com`, `nordvpn.com` and `torproject.org` all
+> resolve normally and YouTube is **unrestricted**. Google and Bing SafeSearch are
+> still forced and adult content is still blocked.
+>
+> **Do not rebuild the profile from this document.** The authoritative definition is
+> `profiles/FamilySafety-Mac.mobileconfig`, which contains **no** `ForceYouTubeRestrict`
+> and **no** `IncognitoModeAvailability`.
+
 ## The headline
 
 **Right now, only this Mac is protected.** Every other device on the Wi-Fi is
@@ -45,11 +59,16 @@ Residual risk: the strict addresses are pinned rather than resolved live. If Mic
 moves them, Bing will visibly break rather than silently revert to unfiltered — the
 safe failure direction — but it will need the script re-run to refresh.
 
-### 3. YouTube is on Moderate, not Strict
+### 3. YouTube is not filtered at all — deliberate
 
-DNS gives Moderate Restricted Mode (`restrictmoderate.youtube.com`). The pending
-Chrome policy raises Chrome to Strict. **Safari stays on Moderate**, and Moderate
-still permits a good deal of suggestive material.
+The Family tier forced Restricted Mode via DNS. The Adult filter does not, and the
+Chrome payload no longer sets `ForceYouTubeRestrict`. **YouTube is unrestricted in
+every browser.** This was chosen on 2026-07-26 because Restricted Mode broke ordinary
+and work-related viewing.
+
+Accept the trade-off or reverse it knowingly: YouTube is a large surface for
+suggestive material and nothing here filters it. Per-app Restricted Mode on a
+household device is the targeted fix, not a return to the Family tier.
 
 ### 4. System Integrity Protection is disabled on this Mac
 
@@ -96,9 +115,9 @@ plus Family Link, or an installed DoH profile.
 ### A VPN app defeats everything
 
 One VPN install tunnels all traffic, including DNS, past every layer here. The Family
-filter blocks VPN *provider websites* (`nordvpn.com` and `expressvpn.com` are blocked
-— verified), which stops casual downloads. It does not stop an app already installed,
-sideloaded, or fetched over mobile data.
+tier used to block VPN *provider websites*, which stopped casual downloads. **The
+Adult filter does not** — `nordvpn.com` resolves normally as of 2026-09-07. Nothing
+now impedes downloading a VPN client.
 
 Keeping users non-admin, and app installs approval-gated, is what actually addresses
 this.
@@ -148,14 +167,15 @@ what exists.
 
 ## What can honestly be claimed
 
-**Can be claimed, now:** this Mac resolves DNS through a strict family filter for
-every application, adult/proxy/VPN/mixed-content categories are blocked, Google and
-DuckDuckGo are locked to SafeSearch, YouTube is at least Moderate, and the setting
-survives DHCP renewal and reconnection.
+**Can be claimed, now (re-verified 2026-09-07):** this Mac resolves DNS through the
+CleanBrowsing **Adult** filter for every application; adult content is blocked; Google,
+DuckDuckGo and Bing are locked to SafeSearch; the setting survives reboot, DHCP renewal
+and reconnection; and the profile is installed, so the resolver is encrypted, follows
+the Mac to any network, cannot be changed without the admin password, and Chrome cannot
+resolve around it.
 
-**Can be claimed after you install the profile:** the above becomes encrypted, follows
-the Mac to any network, cannot be changed without the admin password, and Chrome
-cannot resolve around it.
+**Cannot be claimed:** that proxy, VPN, Tor or mixed-content sites are blocked — they
+are not, by choice. Nor is YouTube filtered.
 
 **Cannot be claimed:** that the network is filtered. It is not. Four other devices are
 unprotected and the gateway blocks nothing.

@@ -2,6 +2,20 @@
 
 Date: 2026-07-26. Host: macOS 26.4 (build 25E246).
 
+> ### ⚠ SUPERSEDED — read `README.md` first
+>
+> Written 2026-07-26 against the **CleanBrowsing Family tier**, which was replaced the
+> same day by the **Adult filter**. Statements below about Reddit, VPN/Tor sites or
+> YouTube being blocked describe the old configuration, not the current one.
+>
+> Verified live 2026-09-07: `reddit.com`, `nordvpn.com` and `torproject.org` all
+> resolve normally and YouTube is **unrestricted**. Google and Bing SafeSearch are
+> still forced and adult content is still blocked.
+>
+> **Do not rebuild the profile from this document.** The authoritative definition is
+> `profiles/FamilySafety-Mac.mobileconfig`, which contains **no** `ForceYouTubeRestrict`
+> and **no** `IncognitoModeAvailability`.
+
 ## Phase 1 — Environment assessed
 
 | Item | Finding |
@@ -40,10 +54,12 @@ Evaluated against the alternatives:
 - **Cloudflare 1.1.1.3 / 1.0.0.3 for Families** blocks adult content and malware but
   does **not** enforce SafeSearch, does not enforce YouTube Restricted Mode, and does
   not block proxy/VPN categories. Too weak on its own.
-- **CleanBrowsing Adult Filter** blocks adult/explicit content, proxy and VPN domains,
-  and mixed-content platforms, and forces SafeSearch on Google and DuckDuckGo and
-  Restricted Mode on YouTube. Free, no account, no IP registration, IPv4 and IPv6,
-  and supports plain DNS, DoH and DoT. It fails *closed*, not open.
+- **CleanBrowsing Adult Filter** blocks adult/explicit content and forces SafeSearch
+  on Google and DuckDuckGo. It does **not** block proxy/VPN or mixed-content domains
+  and does **not** force YouTube Restricted Mode — those belong to the **Family** tier,
+  which was tried first and rejected as too aggressive. Free, no account, no IP
+  registration, IPv4 and IPv6, and supports plain DNS, DoH and DoT. It fails *closed*,
+  not open.
 
 Pi-hole was not used. Per scope, blocklists alone are not a substitute for proper
 adult-content categorisation.
@@ -119,17 +135,18 @@ layer, so they take effect before the configuration profile is installed:
 
 ```
 DnsOverHttpsMode          off
-BuiltInDnsClientEnabled   false
 ForceGoogleSafeSearch     true
-ForceYouTubeRestrict      2      (Strict)
-IncognitoModeAvailability 1      (incognito disabled)
 ```
+
+`ForceYouTubeRestrict` and `IncognitoModeAvailability` were also written here
+originally and were **removed on 2026-07-26** with the move to the Adult filter.
+Confirmed absent from `~/Library/Preferences/com.google.Chrome.plist` on 2026-09-07.
 
 Caveat: written to the user domain, these are user-modifiable. The configuration
 profile supersedes them with mandatory versions that require the admin password to
 remove. This is a stopgap, not the real control.
 
-### Built, waiting on your approval
+### Installed 2026-09-07
 
 `profiles/FamilySafety-Mac.mobileconfig` — validated with `plutil -lint`. Three payloads:
 
@@ -143,11 +160,13 @@ remove. This is a stopgap, not the real control.
    website filter, which covers Safari and system web views. This is the
    "Limit Adult Websites" control.
 3. **`com.google.Chrome`** — `DnsOverHttpsMode=off`, `BuiltInDnsClientEnabled=false`
-   (stops Chrome resolving around the system resolver), `ForceGoogleSafeSearch=true`,
-   `ForceYouTubeRestrict=2` (Strict, an upgrade over the Moderate that DNS alone
-   gives), `IncognitoModeAvailability=1` (incognito disabled, so private browsing
-   cannot be used to escape policy), plus a `URLBlocklist` of 19 known public DoH
-   endpoints and an allowlist for CleanBrowsing's own.
+   (stops Chrome resolving around the system resolver), `ForceGoogleSafeSearch=true`
+   and `ForceSafeSearch=true`, plus a `URLBlocklist` of 19 known public DoH endpoints
+   and an allowlist for CleanBrowsing's own.
+
+   **No `ForceYouTubeRestrict`. No `IncognitoModeAvailability`.** Both were dropped on
+   2026-07-26. YouTube and incognito are deliberately unrestricted — do not add them
+   back.
 
 ### Not done, needs you
 

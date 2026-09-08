@@ -2,6 +2,25 @@
 
 Changed 2026-07-26 to **adult content only**, at Mike's request.
 
+> **Status 2026-09-07 — profile installed and verified.**
+>
+> The July change edited this folder and the `networksetup` DNS but never reinstalled
+> the configuration profile, so the **old Family-tier profile stayed active for six
+> weeks** — forcing YouTube Restricted Mode (error 151) and disabling incognito the
+> whole time. The corrected profile is now installed and verified.
+>
+> **`sudo profiles install` fails silently on unsigned profiles, and `open` only
+> stages one.** Neither takes effect until you approve it in
+> System Settings -> General -> Device Management. After editing a profile, always
+> re-check what is actually live:
+>
+> ```bash
+> plutil -p "/Library/Managed Preferences/com.google.Chrome.plist" | grep -i youtube
+> dscacheutil -q host -a name www.youtube.com | grep ip_address
+> ```
+>
+> A `216.239.38.119` or `.120` answer means Restricted Mode is back on.
+
 ## What it does now
 
 Blocks pornography. That's it.
