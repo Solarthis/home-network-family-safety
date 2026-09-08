@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadDisplayName</key><string>Home Family Safety (CleanBrowsing Adult Filter)</string>
+  <key>PayloadDescription</key><string>Locks system DNS to the CleanBrowsing Adult Filter over DNS-over-HTTPS, enables the macOS adult-website content filter, and applies Chrome policies for Google SafeSearch and Secure DNS. Blocks pornography only. Does not restrict YouTube, Reddit, VPN sites or private browsing.</string>
+  <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety</string>
+  <key>PayloadOrganization</key><string>Home Network Family Safety</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>BDEC5F1C-C266-4BB1-8763-9460D55E3612</string>
+  <key>PayloadVersion</key><integer>2</integer>
+  <key>PayloadScope</key><string>System</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadContent</key>
+  <array>
+
+    <!-- 1. System-wide encrypted DNS locked to CleanBrowsing Adult Filter.
+         Applies to every app and every network (Wi-Fi, Ethernet, hotspot, tethering). -->
+    <dict>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety.dns</string>
+      <key>PayloadUUID</key><string>BBD5B1CA-C05D-489B-BBB8-44E548840369</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadDisplayName</key><string>Encrypted DNS: CleanBrowsing Adult Filter</string>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>https://doh.cleanbrowsing.org/doh/adult-filter/</string>
+        <key>ServerAddresses</key>
+        <array>
+          <string>185.228.168.10</string>
+          <string>185.228.169.11</string>
+          <string>2a0d:2a00:1::1</string>
+          <string>2a0d:2a00:2::1</string>
+        </array>
+      </dict>
+      <key>ProhibitDisablement</key><true/>
+    </dict>
+
+    <!-- 2. macOS built-in adult website filter (covers Safari and system web views). -->
+    <dict>
+      <key>PayloadType</key><string>com.apple.familycontrols.contentfilter</string>
+      <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety.contentfilter</string>
+      <key>PayloadUUID</key><string>1E7F8B90-B967-4474-8DE2-46CE87C28869</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadDisplayName</key><string>Limit Adult Websites</string>
+      <key>FilterType</key><string>BuiltIn</string>
+      <key>AutoFilterEnabled</key><true/>
+      <key>RestrictWeb</key><true/>
+      <key>UseContentFilter</key><true/>
+    </dict>
+
+    <!-- 3. Google Chrome policies. -->
+    <dict>
+      <key>PayloadType</key><string>com.google.Chrome</string>
+      <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety.chrome</string>
+      <key>PayloadUUID</key><string>F6D784E6-4B3B-4A07-B1BB-16DAE759FA39</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadDisplayName</key><string>Chrome: SafeSearch only, no Secure DNS (YouTube and incognito unrestricted)</string>
+
+      <!-- Stop Chrome resolving DNS itself and bypassing the system resolver -->
+      <key>DnsOverHttpsMode</key><string>off</string>
+      <key>BuiltInDnsClientEnabled</key><false/>
+
+      <!-- Force search-engine safety. YouTube is deliberately NOT restricted. -->
+      <key>ForceGoogleSafeSearch</key><true/>
+      <key>ForceSafeSearch</key><true/>
+
+      <!-- Block known DNS-over-HTTPS resolver endpoints reachable from the browser -->
+      <key>URLBlocklist</key>
+      <array>
+        <string>https://dns.google</string>
+        <string>https://cloudflare-dns.com</string>
+        <string>https://mozilla.cloudflare-dns.com</string>
+        <string>https://chrome.cloudflare-dns.com</string>
+        <string>https://one.one.one.one</string>
+        <string>https://dns.quad9.net</string>
+        <string>https://dns10.quad9.net</string>
+        <string>https://doh.opendns.com</string>
+        <string>https://doh.familyshield.opendns.com</string>
+        <string>https://dns.nextdns.io</string>
+        <string>https://doh.mullvad.net</string>
+        <string>https://dns.adguard-dns.com</string>
+        <string>https://unfiltered.adguard-dns.com</string>
+        <string>https://doh.dns.sb</string>
+        <string>https://dns.sb</string>
+        <string>https://doh.libredns.gr</string>
+        <string>https://dns.decloudus.com</string>
+        <string>https://freedns.controld.com</string>
+        <string>https://dns.controld.com</string>
+      </array>
+      <key>URLAllowlist</key>
+      <array>
+        <string>https://doh.cleanbrowsing.org</string>
+      </array>
+    </dict>
+
+  </array>
+</dict>
+</plist>

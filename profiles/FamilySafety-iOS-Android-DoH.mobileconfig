@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadDisplayName</key><string>Family Safety DNS (CleanBrowsing Adult Filter)</string>
+  <key>PayloadDescription</key><string>Routes all DNS on this device through the CleanBrowsing Adult Filter over encrypted DNS-over-HTTPS. Works on Wi-Fi and on mobile data.</string>
+  <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety.mobile</string>
+  <key>PayloadOrganization</key><string>Home Network Family Safety</string>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>F394CDBB-1683-4515-AD1D-180F549DA71C</string>
+  <key>PayloadVersion</key><integer>1</integer>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+      <key>PayloadIdentifier</key><string>gy.matsolutions.familysafety.mobile.dns</string>
+      <key>PayloadUUID</key><string>6F0C0808-1183-48FC-B0D7-E29C7ECCEEDF</string>
+      <key>PayloadVersion</key><integer>1</integer>
+      <key>PayloadDisplayName</key><string>Encrypted DNS: CleanBrowsing Adult Filter</string>
+      <key>PayloadDescription</key><string>Applies on Wi-Fi and cellular.</string>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key><string>HTTPS</string>
+        <key>ServerURL</key><string>https://doh.cleanbrowsing.org/doh/adult-filter/</string>
+        <key>ServerAddresses</key>
+        <array>
+          <string>185.228.168.10</string>
+          <string>185.228.169.11</string>
+          <string>2a0d:2a00:1::1</string>
+          <string>2a0d:2a00:2::1</string>
+        </array>
+      </dict>
+      <key>ProhibitDisablement</key><true/>
+    </dict>
+  </array>
+</dict>
+</plist>
